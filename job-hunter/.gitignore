@@ -1,0 +1,9 @@
+data/seen_jobs.db
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.env
+*.egg-info/
+dist/
+build/

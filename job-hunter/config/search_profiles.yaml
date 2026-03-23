@@ -1,0 +1,27 @@
+searches:
+  - query: "MLOps Engineer"
+    location: "Israel"
+    remote: true
+  - query: "ML Platform Engineer"
+    location: "Israel"
+    remote: true
+  - query: "AI Infrastructure Engineer"
+    location: "Tel Aviv"
+    remote: false
+  - query: "Machine Learning Engineer"
+    location: "Israel"
+    remote: true
+  - query: "Data Engineer"
+    location: "Tel Aviv"
+    remote: false
+
+filters:
+  exclude_keywords:
+    - "senior staff"
+    - "principal"
+    - "intern"
+    - "manager"
+    - "director"
+    - "vp of"
+  min_salary: null
+  max_days_posted: 7
