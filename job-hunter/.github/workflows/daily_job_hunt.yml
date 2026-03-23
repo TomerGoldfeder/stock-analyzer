@@ -1,0 +1,48 @@
+name: Daily Job Hunt
+
+on:
+  schedule:
+    - cron: '0 7 * * *'   # 7:00 AM UTC = 9:00 AM Israel time (UTC+2)
+  workflow_dispatch:        # Manual trigger button in GitHub Actions UI
+
+jobs:
+  hunt:
+    name: Fetch & Notify New Jobs
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        working-directory: job-hunter
+        run: pip install -r requirements.txt
+
+      - name: Restore SQLite DB from cache
+        uses: actions/cache@v4
+        with:
+          path: job-hunter/data/seen_jobs.db
+          key: seen-jobs-db-${{ github.run_id }}
+          restore-keys: |
+            seen-jobs-db-
+
+      - name: Run job hunter
+        working-directory: job-hunter
+        env:
+          JSEARCH_API_KEY: ${{ secrets.JSEARCH_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python main.py
+
+      - name: Save SQLite DB to cache
+        uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: job-hunter/data/seen_jobs.db
+          key: seen-jobs-db-${{ github.run_id }}
